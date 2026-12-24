@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>王一臣 Leo Wang — Digital Marketing &amp; User Growth Lead | Vietnam &amp; SEA</title>
   <meta name="description" content="Leo Wang (王一臣) — Digital Marketing & User Growth Lead based in Hanoi, Vietnam. 5 years of full-funnel growth, paid media (2.4x ROI), 500+ KOL network, and AI-native workflows." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" media="print" onload="this.media='all'" />
   <style>
     /* Hallmark · Editorial Archival Profile System · Leo Wang 2026 */
     
@@ -1182,11 +1180,381 @@
     }
 
     /* ==========================================================================
+       Codrops GSAP Highlight: Scroll Progress Rail & Masked Reveal
+       ========================================================================== */
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    .reveal-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .reveal-line {
+      display: block;
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       Codrops GSAP Highlight: Scroll-Driven Dual-Wave Editorial Showcase
+       ========================================================================== */
+    .wave-section {
+      padding: 64px 0 72px;
+      border-bottom: 1px dashed var(--rule-dashed);
+      overflow: clip;
+    }
+
+    .wave-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 390px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .wave-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wave-col--left {
+      align-items: flex-start;
+    }
+
+    .wave-col--right {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .wave-item {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 6px 0;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: clamp(20px, 2.2vw, 29px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--faint);
+      transition: color 0.2s ease;
+      will-change: transform;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .wave-item .wave-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .wave-item:hover,
+    .wave-item.is-active {
+      color: var(--ink);
+    }
+
+    .wave-item.is-active .wave-idx {
+      color: var(--accent);
+    }
+
+    .wave-spotlight {
+      position: relative;
+      border: 1px solid var(--ink);
+      background: var(--surface-solid);
+      padding: 24px 24px 22px;
+      box-shadow: 0 18px 40px rgba(21, 21, 21, 0.08);
+    }
+
+    .wave-spot-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wave-spot-kicker > span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .wave-spot-title {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .wave-spot-desc {
+      font-size: 13.8px;
+      color: var(--ink-2);
+      line-height: 1.62;
+      margin-bottom: 14px;
+    }
+
+    .wave-spot-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .wave-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border: 1px dashed var(--rule-dashed);
+      background: var(--paper);
+      color: var(--ink-2);
+    }
+
+    .wave-spot-metric {
+      padding-top: 12px;
+      border-top: 1px dashed var(--rule-dashed);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .wave-spot-metric strong {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Case Study Brand Context Bar */
+    .case-brand-brief {
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--paper);
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    .case-brand-brief strong {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* ==========================================================================
+       Section 4B: Field Archive & Visual Campaign Proofs (Interactive Slot Swap)
+       ========================================================================== */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .archive-card {
+      border: 1px solid var(--ink);
+      background: var(--surface-solid);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .archive-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(21, 21, 21, 0.09);
+    }
+
+    .archive-visual {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--paper-deep);
+      border-bottom: 1px dashed var(--rule-dashed);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .archive-visual img.archive-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .archive-mockup {
+      width: 100%;
+      height: 100%;
+      padding: 16px 18px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: linear-gradient(145deg, #FAF8F4 0%, #EAE5DC 100%);
+    }
+
+    .archive-mockup--egets {
+      background: linear-gradient(145deg, #FAF7F2 0%, #EFE8DC 65%, rgba(166, 38, 41, 0.10) 100%);
+    }
+
+    .archive-mockup--fidovn {
+      background: linear-gradient(145deg, #F6F7F9 0%, #E6EAEF 68%, rgba(28, 52, 82, 0.12) 100%);
+    }
+
+    .mockup-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+    }
+
+    .mockup-pill {
+      border: 1px solid var(--ink);
+      padding: 2px 7px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-solid);
+    }
+
+    .mockup-center {
+      margin: 10px 0;
+    }
+
+    .mockup-brand {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .mockup-sub {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .mockup-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mockup-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      background: rgba(21, 21, 21, 0.06);
+      color: var(--ink);
+      border-radius: 2px;
+    }
+
+    .archive-swap-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: rgba(250, 248, 244, 0.92);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 4px 9px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+      z-index: 2;
+    }
+
+    .archive-swap-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .archive-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .archive-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .archive-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .archive-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    .archive-note {
+      margin-top: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
        Responsive Breakpoints (Mobile & Tablet)
        ========================================================================== */
     @media (max-width: 960px) {
-      .hero-grid, .funnel-detail, .ai-layout, .contact-grid {
+      .hero-grid, .funnel-detail, .ai-layout, .contact-grid, .wave-stage, .archive-grid {
         grid-template-columns: 1fr;
+      }
+      .wave-col--right {
+        align-items: flex-start;
+        text-align: left;
       }
       .telemetry-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1248,10 +1616,11 @@
         <span class="brand-mark">LEO WANG</span>
       </a>
       <ul class="nav-links">
+        <li><a href="#showcase" data-cn="动态焦点" data-en="Highlights">动态焦点</a></li>
         <li><a href="#growth" data-cn="增长方法" data-en="Growth">增长方法</a></li>
         <li><a href="#experience" data-cn="实战履历" data-en="Experience">实战履历</a></li>
+        <li><a href="#gallery" data-cn="运营档案" data-en="Field Archive">运营档案</a></li>
         <li><a href="#ai-workflows" data-cn="AI 工作流" data-en="AI Workflows">AI 工作流</a></li>
-        <li><a href="#toolkit" data-cn="工具矩阵" data-en="Toolkit">工具矩阵</a></li>
         <li><a href="#contact" data-cn="联系与简历" data-en="Contact">联系与简历</a></li>
       </ul>
       <div class="nav-actions">
@@ -1262,6 +1631,7 @@
         <a class="btn-outline" href="#contact" data-cn="联系我" data-en="Contact">联系我</a>
       </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </nav>
 
   <!-- Section 1: Hero -->
@@ -1289,11 +1659,11 @@
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1 class="hero-name" data-cn="王一臣" data-en="Leo Wang">王一臣</h1>
-          <div class="hero-role" data-cn="数字营销与用户增长运营负责人｜越南 &amp; 东南亚" data-en="Digital Marketing &amp; User Growth Lead — Vietnam &amp; Southeast Asia">数字营销与用户增长运营负责人｜越南 &amp; 东南亚</div>
+          <h1 class="hero-name"><span class="reveal-mask"><span class="reveal-line" data-cn="王一臣" data-en="Leo Wang">王一臣</span></span></h1>
+          <div class="hero-role"><span class="reveal-mask"><span class="reveal-line" data-cn="数字营销与用户增长运营负责人｜越南 &amp; 东南亚" data-en="Digital Marketing &amp; User Growth Lead — Vietnam &amp; Southeast Asia">数字营销与用户增长运营负责人｜越南 &amp; 东南亚</span></span></div>
           <p class="hero-lead" data-cn="5 年数字营销与用户增长实战，近 3 年常驻越南，专注本地生活与文旅品牌从 0 到 1 增长。独立操盘月均 USD 7,000–9,000 投放预算，将 AI 工具深度嵌入日常工作流，用小团队跑出快节奏。" data-en="Five years in digital marketing and user growth, nearly three based in Vietnam, building 0-to-1 growth for local-life and travel brands. Independently manage USD 7,000–9,000/mo in paid media and embed AI into daily workflows to ship faster with a lean team.">5 年数字营销与用户增长实战，近 3 年常驻越南，专注本地生活与文旅品牌从 0 到 1 增长。独立操盘月均 USD 7,000–9,000 投放预算，将 AI 工具深度嵌入日常工作流，用小团队跑出快节奏。</p>
           <div class="hero-cta">
-            <a class="btn-solid" href="#experience" data-cn="查看实战案例" data-en="Explore Case Studies">查看实战案例</a>
+            <a class="btn-solid magnetic-btn" href="#experience" data-cn="查看实战案例" data-en="Explore Case Studies">查看实战案例</a>
             <a class="btn-ghost" href="resume-cn.html" target="_blank" rel="noopener" data-cn="打开中文简历" data-en="Chinese Resume">打开中文简历</a>
             <a class="btn-ghost" href="resume-en.html" target="_blank" rel="noopener" data-cn="打开英文简历" data-en="English Resume">打开英文简历</a>
           </div>
@@ -1354,6 +1724,53 @@
           <div class="stat-val">$150k<span class="accent-num">+</span></div>
           <div class="stat-label" data-cn="季度达人带货 GMV" data-en="Quarterly KOL GMV">季度达人带货 GMV</div>
           <div class="stat-sub" data-cn="直播转化 8–10%" data-en="8–10% live conversion">直播转化 8–10%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2B: Codrops GSAP Highlight — Scroll-Driven Dual-Wave Editorial Showcase -->
+  <section class="wave-section" id="showcase">
+    <div class="container">
+      <div class="band-head">
+        <div class="band-head-left">
+          <span class="pill">GSAP Dual-Wave</span>
+          <h2 class="band-title" data-cn="品牌阵地与增长坐标" data-en="Brand Arenas &amp; Growth Vectors">品牌阵地与增长坐标</h2>
+        </div>
+        <span class="band-note" aria-hidden="true" data-cn="滚动或悬停切换品牌焦点 ✦" data-en="Scroll or hover to focus ✦">滚动或悬停切换品牌焦点 ✦</span>
+      </div>
+
+      <div class="wave-stage" id="waveStage">
+        <div class="wave-col wave-col--left">
+          <button class="wave-item is-active" type="button" data-wave="0"><span class="wave-idx">01</span><span>E-GetS 简单点</span></button>
+          <button class="wave-item" type="button" data-wave="1"><span class="wave-idx">02</span><span>Fidovn 3D OMO</span></button>
+          <button class="wave-item" type="button" data-wave="2"><span class="wave-idx">03</span><span>YING SEA Travel</span></button>
+          <button class="wave-item" type="button" data-wave="3"><span class="wave-idx">04</span><span>AI-Native Ops</span></button>
+        </div>
+
+        <aside class="wave-spotlight" id="waveSpotlight" aria-live="polite">
+          <span class="anchor-sq sq-tl" aria-hidden="true"></span>
+          <span class="anchor-sq sq-tr" aria-hidden="true"></span>
+          <span class="anchor-sq sq-bl" aria-hidden="true"></span>
+          <span class="anchor-sq sq-br" aria-hidden="true"></span>
+          <div class="wave-spot-kicker">
+            <span id="waveKicker">VIETNAM · LOCAL LIFE</span>
+            <span id="waveIdxLabel">01 / 04</span>
+          </div>
+          <h3 class="wave-spot-title" id="waveTitle"></h3>
+          <p class="wave-spot-desc" id="waveDesc"></p>
+          <div class="wave-spot-tags" id="waveTags"></div>
+          <div class="wave-spot-metric">
+            <span id="waveMetricLbl">VERIFIED</span>
+            <strong id="waveMetricVal"></strong>
+          </div>
+        </aside>
+
+        <div class="wave-col wave-col--right">
+          <button class="wave-item is-active" type="button" data-wave="0"><span>2.4× Paid ROI</span><span class="wave-idx">VN</span></button>
+          <button class="wave-item" type="button" data-wave="1"><span>1M+ Brand Reach</span><span class="wave-idx">OMO</span></button>
+          <button class="wave-item" type="button" data-wave="2"><span>$150k+ KOL GMV</span><span class="wave-idx">LIVE</span></button>
+          <button class="wave-item" type="button" data-wave="3"><span>Vibe Coding SOP</span><span class="wave-idx">AI</span></button>
         </div>
       </div>
     </div>
@@ -1448,9 +1865,93 @@
           </div>
           <div class="case-meta" id="caseMeta"></div>
         </div>
+        <div class="case-brand-brief" id="caseBrandBrief" style="display:none;"></div>
         <div class="case-kpis" id="caseKpis"></div>
         <ul class="case-bullets" id="caseBullets"></ul>
       </article>
+    </div>
+  </section>
+
+  <!-- Section 4B: Field Archive & Visual Campaign Proofs (E-GetS / Fidovn / Personal IG) -->
+  <section class="band" id="gallery">
+    <div class="container">
+      <div class="band-head">
+        <div class="band-head-left">
+          <span class="pill">02B Field Archive</span>
+          <h2 class="band-title" data-cn="品牌阵地与运营视觉档案" data-en="Campaign Visuals &amp; Field Archive">品牌阵地与运营视觉档案</h2>
+        </div>
+        <span class="band-note" aria-hidden="true" data-cn="支持点击替换实拍 / 社媒截图" data-en="Click any card to preview your own screenshot">支持点击替换实拍 / 社媒截图</span>
+      </div>
+
+      <div class="archive-grid">
+        <article class="archive-card" data-slot="egets">
+          <div class="archive-visual" id="slotVisual0">
+            <div class="archive-mockup archive-mockup--egets">
+              <div class="mockup-top">
+                <span>E-GETS · 简单点</span>
+                <span class="mockup-pill">ENJOY EASY LIFE</span>
+              </div>
+              <div class="mockup-center">
+                <div class="mockup-brand">E-GetS Vietnam</div>
+                <div class="mockup-sub" data-cn="东南亚 10 语种本地生活超级 App：外卖点餐 · 到店团购 · 超市百货" data-en="10-language SEA local-life super-app: Food Delivery · Group Buying · Grocery">东南亚 10 语种本地生活超级 App：外卖点餐 · 到店团购 · 超市百货</div>
+              </div>
+              <div class="mockup-chips">
+                <span class="mockup-chip">Xiaohongshu</span>
+                <span class="mockup-chip">Facebook</span>
+                <span class="mockup-chip">Threads</span>
+                <span class="mockup-chip">TikTok</span>
+                <span class="mockup-chip">Zalo</span>
+              </div>
+            </div>
+            <button class="archive-swap-btn" type="button" data-swap="0" data-cn="+ 替换社媒截图" data-en="+ Swap Screenshot">+ 替换社媒截图</button>
+          </div>
+          <div class="archive-body">
+            <span class="archive-kicker">E-GETS VIETNAM · 4-CITY MATRIX</span>
+            <h3 class="archive-title" data-cn="简单点越南：社媒矩阵与本地大促" data-en="E-GetS Vietnam: Social Matrix &amp; Festive Campaigns">简单点越南：社媒矩阵与本地大促</h3>
+            <p class="archive-desc" data-cn="覆盖河内、芒街、北宁、平阳四城，围绕中越韩多语种餐饮与本地生活场景，跑通 Google Ads + Meta 2.4× ROI 与 500+ 达人探店合作。" data-en="Spanning Hanoi, Mong Cai, Bac Ninh &amp; Binh Duong across CN/VN/KR dining &amp; local-life segments, pairing 2.4× paid ROI with 500+ creator collaborations.">覆盖河内、芒街、北宁、平阳四城，围绕中越韩多语种餐饮与本地生活场景，跑通 Google Ads + Meta 2.4× ROI 与 500+ 达人探店合作。</p>
+          </div>
+        </article>
+
+        <article class="archive-card" data-slot="fidovn">
+          <div class="archive-visual" id="slotVisual1">
+            <div class="archive-mockup archive-mockup--fidovn">
+              <div class="mockup-top">
+                <span>FIDOVN · REALSEE 3D</span>
+                <span class="mockup-pill">VR + AI OMO</span>
+              </div>
+              <div class="mockup-center">
+                <div class="mockup-brand">Fidovn Vietnam</div>
+                <div class="mockup-sub" data-cn="东南亚首个「3D VR 看房 + AI + 数据中心」OMO 房产与生活服务平台" data-en="SEA's first 3D VR Tour + AI + Data Center OMO real estate platform">东南亚首个「3D VR 看房 + AI + 数据中心」OMO 房产与生活服务平台</div>
+              </div>
+              <div class="mockup-chips">
+                <span class="mockup-chip">1M+ Reach</span>
+                <span class="mockup-chip">50+ Short Videos</span>
+                <span class="mockup-chip">GA −18% Bounce</span>
+              </div>
+            </div>
+            <button class="archive-swap-btn" type="button" data-swap="1" data-cn="+ 替换案例截图" data-en="+ Swap Screenshot">+ 替换案例截图</button>
+          </div>
+          <div class="archive-body">
+            <span class="archive-kicker">FIDOVN · BRANDING &amp; GTM</span>
+            <h3 class="archive-title" data-cn="Fidovn：3D 看房品牌定位与短视频获客" data-en="Fidovn: 3D VR Positioning &amp; Short-Video Funnel">Fidovn：3D 看房品牌定位与短视频获客</h3>
+            <p class="archive-desc" data-cn="主导胡志明市房产项目品牌与 GTM，交付 50+ 条房产与生活方式短视频（最高 9.2 万播、65% 完播）与 40+ 份物料模板，300+ 直接咨询实现 8–10% 成交率。" data-en="Owned HCMC real estate Branding &amp; GTM: 50+ short videos (92k peak, 65% completion), 40+ collateral templates, and 8–10% close rate across 300+ direct inquiries.">主导胡志明市房产项目品牌与 GTM，交付 50+ 条房产与生活方式短视频（最高 9.2 万播、65% 完播）与 40+ 份物料模板，300+ 直接咨询实现 8–10% 成交率。</p>
+          </div>
+        </article>
+
+        <article class="archive-card" data-slot="personal">
+          <div class="archive-visual" id="slotVisual2">
+            <img class="archive-photo" src="assets/portrait.jpg" alt="Leo Wang in Hanoi, Vietnam" style="object-position: center 20%;" />
+            <button class="archive-swap-btn" type="button" data-swap="2" data-cn="+ 替换 IG 照片" data-en="+ Swap IG Photo">+ 替换 IG 照片</button>
+          </div>
+          <div class="archive-body">
+            <span class="archive-kicker">HANOI FIELD NOTES · PERSONAL</span>
+            <h3 class="archive-title" data-cn="越南一线驻外与个人生活切面" data-en="On the Ground in Vietnam · Personal Reel">越南一线驻外与个人生活切面</h3>
+            <p class="archive-desc" data-cn="近 3 年扎根胡志明市与河内一线市场，跨语境连接本地消费者、门店商家与达人创作者。可随时替换为您最满意的 Instagram 生活照或活动现场实拍。" data-en="Nearly three years on the ground across Ho Chi Minh City and Hanoi, bridging local consumers, merchants and creators. Ready to swap with your favourite Instagram shots.">近 3 年扎根胡志明市与河内一线市场，跨语境连接本地消费者、门店商家与达人创作者。可随时替换为您最满意的 Instagram 生活照或活动现场实拍。</p>
+          </div>
+        </article>
+      </div>
+      <input type="file" id="archiveFileInput" accept="image/*" style="display:none;" />
+      <p class="archive-note" data-cn="提示：点击卡片右下角按钮可在浏览器本地预览您的 IG 照片或 E-GetS（小红书 / FB / Threads）/ Fidovn 运营截图；发送图片给我即可永久打包进 GitHub 仓库。" data-en="Tip: Click the button on any card to locally preview your IG photos or E-GetS / Fidovn campaign screenshots; share them in chat to bake permanently into the GitHub repo.">提示：点击卡片右下角按钮可在浏览器本地预览您的 IG 照片或 E-GetS（小红书 / FB / Threads）/ Fidovn 运营截图；发送图片给我即可永久打包进 GitHub 仓库。</p>
     </div>
   </section>
 
@@ -1790,19 +2291,96 @@
         }
       ];
 
+      let activeWave = 0;
+      const WAVE_DATA = [
+        {
+          cn: {
+            kicker: 'VIETNAM · LOCAL LIFE SUPER-APP',
+            title: 'E-GetS 简单点（越南）',
+            desc: '东南亚一站式本地生活平台（外卖点餐 · 到店团购 · 超市百货，支持中/越/英/韩等 10 语种）。负责越南 4 城社媒矩阵（TikTok / FB / IG / Threads / 小红书 / Zalo）、投放与私域增长。',
+            tags: ['10-Language App', '4 Cities VN', '500+ KOLs', 'Google & Meta'],
+            metricLbl: 'PAID ROI & REFERRALS',
+            metricVal: '2.4× ROI · 3,000/mo'
+          },
+          en: {
+            kicker: 'VIETNAM · LOCAL LIFE SUPER-APP',
+            title: 'E-GetS Vietnam (Enjoy Easy Life)',
+            desc: 'Southeast Asia one-stop local-life platform (food delivery, in-store group buying, groceries across 10 languages). Lead Vietnam digital marketing across 4 cities, paid media, 500+ KOLs and private-domain referrals.',
+            tags: ['10-Language App', '4 Cities VN', '500+ KOLs', 'Google & Meta'],
+            metricLbl: 'PAID ROI & REFERRALS',
+            metricVal: '2.4× ROI · 3,000/mo'
+          }
+        },
+        {
+          cn: {
+            kicker: 'VIETNAM · 3D VR + AI REAL ESTATE OMO',
+            title: 'Fidovn 越南房产科技平台',
+            desc: '联合如视（Realsee）打造东南亚首个「3D VR 看房 + AI + 数据中心」OMO 房产服务生态。担任 Branding Manager 汇报给 CEO，主导品牌 GTM、GA 落地页优化与 50+ 短视频获客。',
+            tags: ['Realsee 3D VR', 'OMO Real Estate', '50+ Short Videos', 'GA Heatmap'],
+            metricLbl: 'BRAND REACH & CLOSE RATE',
+            metricVal: '1M+ Reach · 8–10%'
+          },
+          en: {
+            kicker: 'VIETNAM · 3D VR + AI REAL ESTATE OMO',
+            title: 'Fidovn Vietnam PropTech OMO',
+            desc: 'Partnered with Realsee to build SEA’s first "3D VR Tour + AI + Data Center" OMO real estate ecosystem. As Branding Manager reporting to the CEO, led GTM, GA landing-page optimization and 50+ short videos.',
+            tags: ['Realsee 3D VR', 'OMO Real Estate', '50+ Short Videos', 'GA Heatmap'],
+            metricLbl: 'BRAND REACH & CLOSE RATE',
+            metricVal: '1M+ Reach · 8–10%'
+          }
+        },
+        {
+          cn: {
+            kicker: 'SOUTHEAST ASIA · TRAVEL & LIVE COMMERCE',
+            title: 'YING 越南文旅整合营销',
+            desc: '主导越南文旅品牌市场进入与内容—咨询—成单闭环，月产 15+ 条短视频并操盘 1 万–20 万粉本地达人直播带货，单场 GMV 2 万美元+。',
+            tags: ['HCMC', 'Live Commerce', '15+ Videos/mo', 'Google & Meta'],
+            metricLbl: 'QUARTERLY KOL GMV',
+            metricVal: 'USD 150k+ · 8–10%'
+          },
+          en: {
+            kicker: 'SOUTHEAST ASIA · TRAVEL & LIVE COMMERCE',
+            title: 'YING Vietnam Travel GTM',
+            desc: 'Led Vietnam travel brand market entry and content-to-booking funnels, shipping 15+ short videos/mo and running 10k–200k creator live commerce generating USD 20k+ per session.',
+            tags: ['HCMC', 'Live Commerce', '15+ Videos/mo', 'Google & Meta'],
+            metricLbl: 'QUARTERLY KOL GMV',
+            metricVal: 'USD 150k+ · 8–10%'
+          }
+        },
+        {
+          cn: {
+            kicker: 'AI-NATIVE MARKETING · VIBE CODING',
+            title: 'AI 工作流与小团队杠杆',
+            desc: '将 ChatGPT、Antigravity、Midjourney 与 Notion SOP 深度嵌入三语脚本、素材批处理、多账户周报自动化与轻量内部工具开发。',
+            tags: ['ChatGPT', 'Antigravity', 'Midjourney', 'Notion SOP'],
+            metricLbl: 'OPERATING MODEL',
+            metricVal: '6 Automated Pipelines'
+          },
+          en: {
+            kicker: 'AI-NATIVE MARKETING · VIBE CODING',
+            title: 'AI-Native Growth Workflows',
+            desc: 'Embed ChatGPT, Antigravity, Midjourney and Notion SOPs into trilingual scripts, templated creatives, automated weekly ad read-outs and on-demand internal tools.',
+            tags: ['ChatGPT', 'Antigravity', 'Midjourney', 'Notion SOP'],
+            metricLbl: 'OPERATING MODEL',
+            metricVal: '6 Automated Pipelines'
+          }
+        }
+      ];
+
       const CASE_DATA = [
         {
           cn: {
             company: '柬单点（厦门）信息科技有限公司｜E-GetS 越南',
             role: 'Digital Marketing Lead, Vietnam',
             meta: '2025.11 – 至今 · 河内<br>汇报对象：国家经理',
+            brandBrief: '<strong>PLATFORM CONTEXT · 简单点 (E-GETS)</strong>东南亚一站式本地生活平台（Enjoy Easy Life），覆盖外卖点餐、到店团购与超市百货，支持中/越/英/韩等 10 语种切换，服务越南本地及跨语种消费圈。',
             kpis: [
               ['2.4× ROI', '月均 $7k–9k 投放（CTR +22–28%）'],
               ['500+ 达人', '月均落地合作 50 位'],
               ['3,000 人/月', '老带新 CAC $0.81 · 核销率 56%']
             ],
             bullets: [
-              '从 0 搭建 TikTok、Facebook、Instagram、Zalo、微信 / Kakao、小红书账号矩阵，按越南节日与本地语境产出内容。',
+              '从 0 搭建 TikTok、Facebook、Instagram、Threads、Zalo、微信 / Kakao、小红书账号矩阵，按越南节日与本地语境产出内容。',
               '独立运营 Google Ads（韩语餐饮、PMax、App、搜索）与 Meta，CPL <span class="metric-u">−25–30%</span>（对比基线，2025.11–2026.11）。',
               '搭建拉新—首单—复购漏斗，按渠道核算新客成本与首单转化，联动券策略与会员权益提升复购频次。',
               '主导节日大促与新品 Campaign 的创意概念、KV 与落地页，统一品牌视觉规范；统筹内外部设计交付。',
@@ -1814,13 +2392,14 @@
             company: 'E-GetS Vietnam — Jian Dian Dian (Xiamen) IT Co., Ltd.',
             role: 'Digital Marketing Lead, Vietnam',
             meta: 'Nov 2025 – Present · Hanoi<br>Reports to: Country Manager',
+            brandBrief: '<strong>PLATFORM CONTEXT · E-GETS (ENJOY EASY LIFE)</strong>One-stop Southeast Asia local-life platform for food delivery, in-store group buying and groceries across 10 languages (CN/VI/EN/KR &amp; more), serving both local Vietnamese and expat dining circles.',
             kpis: [
               ['2.4× ROI', 'USD 7k–9k/mo budget (CTR +22–28%)'],
               ['500+ KOLs', '50 collaborations / month avg'],
               ['3,000 / mo', 'Referrals @ USD 0.81 CAC · 56% redemption']
             ],
             bullets: [
-              'Built the Vietnam channel stack from zero across TikTok, Facebook, Instagram, Zalo, WeChat/Kakao and Xiaohongshu.',
+              'Built the Vietnam channel stack from zero across TikTok, Facebook, Instagram, Threads, Zalo, WeChat/Kakao and Xiaohongshu.',
               'Managed Google Ads (Korean restaurant, PMax, App, Search) & Meta with <span class="metric-u">CPL −25–30%</span> vs. pre-launch baseline.',
               'Owned the full acquisition-to-first-order-to-repeat funnel with channel-level CAC and coupon/membership cadence.',
               'Led festive & launch campaign concepts, key visuals and landing pages across in-house designers and external vendors.',
@@ -1868,6 +2447,7 @@
             company: 'Fidovn 股份有限公司（越南）',
             role: 'Branding Manager',
             meta: '2024.03 – 2025.01 · 胡志明市<br>汇报对象：CEO',
+            brandBrief: '<strong>PLATFORM CONTEXT · FIDOVN OMO REAL ESTATE</strong>越南科技驱动型房产与生活服务平台，联合如视（Realsee）构建东南亚首个「3D VR 看房 + AI + 数据中心」线上线下融合（OMO）房产服务生态，并在胡志明市与平阳落地社区服务中心。',
             kpis: [
               ['100 万+', '单季品牌覆盖曝光'],
               ['8–10%', '300+ 直接咨询成交率'],
@@ -1884,6 +2464,7 @@
             company: 'Fidovn Co., Ltd. — Vietnam',
             role: 'Branding Manager',
             meta: 'Mar 2024 – Jan 2025 · Ho Chi Minh City<br>Reports to: CEO',
+            brandBrief: '<strong>PLATFORM CONTEXT · FIDOVN OMO REAL ESTATE</strong>Vietnam tech-driven real estate platform partnered with Realsee to build Southeast Asia’s first "3D VR Tour + AI + Data Center" OMO ecosystem, pairing online virtual tours &amp; cloud contracts with offline hubs in HCMC &amp; Binh Duong.',
             kpis: [
               ['1M+ Reach', 'Single-quarter brand reach'],
               ['8–10%', 'Close rate across 300+ inquiries'],
@@ -1958,7 +2539,32 @@
         }
       ];
 
-      function renderFunnel() {
+      const prefersReduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function animatePanel(el) {
+        if (!el || !window.gsap || prefersReduce()) return;
+        gsap.fromTo(el,
+          { y: 10, autoAlpha: 0.35 },
+          { y: 0, autoAlpha: 1, duration: 0.36, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+        );
+      }
+
+      function renderWave(animate = false) {
+        const d = WAVE_DATA[activeWave][lang];
+        document.getElementById('waveKicker').textContent = d.kicker;
+        document.getElementById('waveIdxLabel').textContent = `0${activeWave + 1} / 0${WAVE_DATA.length}`;
+        document.getElementById('waveTitle').textContent = d.title;
+        document.getElementById('waveDesc').textContent = d.desc;
+        document.getElementById('waveTags').innerHTML = d.tags.map(t => `<span class="wave-tag">${t}</span>`).join('');
+        document.getElementById('waveMetricLbl').textContent = d.metricLbl;
+        document.getElementById('waveMetricVal').textContent = d.metricVal;
+        document.querySelectorAll('.wave-item').forEach(btn => {
+          btn.classList.toggle('is-active', Number(btn.dataset.wave) === activeWave);
+        });
+        if (animate) animatePanel(document.getElementById('waveSpotlight'));
+      }
+
+      function renderFunnel(animate = false) {
         const d = FUNNEL_DATA[activeStage][lang];
         document.getElementById('funnelTitle').textContent = d.title;
         document.getElementById('funnelDesc').textContent = d.desc;
@@ -1966,26 +2572,36 @@
         document.getElementById('funnelProofKicker').textContent = d.kicker;
         document.getElementById('funnelProofMetric').textContent = d.metric;
         document.getElementById('funnelProofContext').textContent = d.context;
+        if (animate) animatePanel(document.getElementById('funnelDetail'));
       }
 
-      function renderCase() {
+      function renderCase(animate = false) {
         const d = CASE_DATA[activeCase][lang];
         document.getElementById('caseCompany').textContent = d.company;
         document.getElementById('caseRole').textContent = d.role;
         document.getElementById('caseMeta').innerHTML = d.meta;
+        const briefEl = document.getElementById('caseBrandBrief');
+        if (d.brandBrief) {
+          briefEl.innerHTML = d.brandBrief;
+          briefEl.style.display = 'block';
+        } else {
+          briefEl.style.display = 'none';
+        }
         document.getElementById('caseKpis').innerHTML = d.kpis.map(([v, l]) =>
           `<div class="case-kpi"><div class="case-kpi-val">${v}</div><div class="case-kpi-lbl">${l}</div></div>`
         ).join('');
         document.getElementById('caseBullets').innerHTML = d.bullets.map(b => `<li>${b}</li>`).join('');
+        if (animate) animatePanel(document.getElementById('casePanel'));
       }
 
-      function renderAi() {
+      function renderAi(animate = false) {
         const d = AI_DATA[activeAi][lang];
         document.getElementById('aiTitle').textContent = d.title;
         document.getElementById('aiDesc').textContent = d.desc;
         document.getElementById('aiSteps').innerHTML = d.steps.map(([tag, body]) =>
           `<div class="pipe-step"><span class="pipe-step-tag">${tag}</span><div class="pipe-step-body">${body}</div></div>`
         ).join('');
+        if (animate) animatePanel(document.getElementById('aiInspector'));
       }
 
       function applyLang(nextLang) {
@@ -1998,14 +2614,27 @@
         document.querySelectorAll('[data-cn][data-en]').forEach(el => {
           el.textContent = el.dataset[lang];
         });
-        renderFunnel();
-        renderCase();
-        renderAi();
+        renderWave(false);
+        renderFunnel(false);
+        renderCase(false);
+        renderAi(false);
       }
 
       // Language Switcher
       document.querySelectorAll('[data-set-lang]').forEach(btn => {
         btn.addEventListener('click', () => applyLang(btn.dataset.setLang));
+      });
+
+      // Dual-Wave Hover & Click Controls
+      document.querySelectorAll('.wave-item').forEach(btn => {
+        const activate = () => {
+          const next = Number(btn.dataset.wave);
+          if (next === activeWave) return;
+          activeWave = next;
+          renderWave(true);
+        };
+        btn.addEventListener('mouseenter', activate);
+        btn.addEventListener('click', activate);
       });
 
       // Funnel Tabs
@@ -2017,7 +2646,7 @@
             b.classList.toggle('is-active', on);
             b.setAttribute('aria-selected', on ? 'true' : 'false');
           });
-          renderFunnel();
+          renderFunnel(true);
         });
       });
 
@@ -2030,7 +2659,7 @@
             b.classList.toggle('is-active', on);
             b.setAttribute('aria-selected', on ? 'true' : 'false');
           });
-          renderCase();
+          renderCase(true);
         });
       });
 
@@ -2043,7 +2672,7 @@
             b.classList.toggle('is-active', on);
             b.setAttribute('aria-selected', on ? 'true' : 'false');
           });
-          renderAi();
+          renderAi(true);
         });
       });
 
@@ -2052,11 +2681,47 @@
         btn.addEventListener('click', () => {
           const f = btn.dataset.filter;
           document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+          const visible = [];
           document.querySelectorAll('.tool-card').forEach(card => {
-            card.classList.toggle('is-hidden', f !== 'all' && card.dataset.cat !== f);
+            const hide = f !== 'all' && card.dataset.cat !== f;
+            card.classList.toggle('is-hidden', hide);
+            if (!hide) visible.push(card);
           });
+          if (window.gsap && !prefersReduce() && visible.length) {
+            gsap.fromTo(visible,
+              { y: 10, autoAlpha: 0.4 },
+              { y: 0, autoAlpha: 1, duration: 0.3, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+            );
+          }
         });
       });
+
+      // Interactive Local Photo / Screenshot Swapper for Field Archive Cards
+      let pendingSlot = null;
+      const fileInput = document.getElementById('archiveFileInput');
+      document.querySelectorAll('.archive-swap-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pendingSlot = Number(btn.dataset.swap);
+          fileInput.value = '';
+          fileInput.click();
+        });
+      });
+      if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file || pendingSlot === null) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const visual = document.getElementById(`slotVisual${pendingSlot}`);
+            if (!visual) return;
+            const btn = visual.querySelector('.archive-swap-btn');
+            visual.innerHTML = `<img class="archive-photo" src="${reader.result}" alt="Uploaded campaign preview" />`;
+            if (btn) visual.appendChild(btn);
+            animatePanel(visual);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
 
       // One-Click Copy Contact
       document.querySelectorAll('.copy-btn').forEach(btn => {
@@ -2092,7 +2757,7 @@
 
       // Subtle 3D Tilt on Polaroid Portrait (respects reduced motion)
       const stage = document.getElementById('portraitStage');
-      if (stage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (stage && !prefersReduce()) {
         stage.addEventListener('mousemove', (e) => {
           const r = stage.getBoundingClientRect();
           const x = (e.clientX - r.left) / r.width - 0.5;
@@ -2107,26 +2772,158 @@
       // Initial render
       applyLang('cn');
 
-      // Progressive GSAP Scroll Choreography (with matchMedia reduced-motion guard)
-      window.addEventListener('load', () => {
-        if (!window.gsap || !window.ScrollTrigger) return;
+      // Codrops GSAP Highlight Choreography (Scroll-Driven Dual-Wave + Masked Reveal + Parallax + Magnetic CTA)
+      function initNativeScrollFallback() {
+        if (prefersReduce()) return;
+        const progressEl = document.getElementById('scrollProgress');
+        const waveStage = document.getElementById('waveStage');
+        const leftWave = Array.from(document.querySelectorAll('.wave-col--left .wave-item'));
+        const rightWave = Array.from(document.querySelectorAll('.wave-col--right .wave-item'));
+        let ticking = false;
+        const update = () => {
+          ticking = false;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          if (progressEl && docH > 0) {
+            progressEl.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / docH))})`;
+          }
+          if (waveStage && window.innerWidth >= 961) {
+            const r = waveStage.getBoundingClientRect();
+            const vh = window.innerHeight;
+            const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.65 + r.height)));
+            leftWave.forEach((el, i) => {
+              el.style.transform = `translate3d(${(Math.sin(p * Math.PI * 1.5 + i * 0.65) * 26).toFixed(1)}px, 0, 0)`;
+            });
+            rightWave.forEach((el, i) => {
+              el.style.transform = `translate3d(${(-Math.sin(p * Math.PI * 1.5 + i * 0.65) * 26).toFixed(1)}px, 0, 0)`;
+            });
+          }
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        }, { passive: true });
+        update();
+      }
+
+      function initMotion() {
+        if (!window.gsap || !window.ScrollTrigger) {
+          initNativeScrollFallback();
+          return;
+        }
         gsap.registerPlugin(ScrollTrigger);
         const mm = gsap.matchMedia();
-        mm.add('(prefers-reduced-motion: no-preference)', () => {
-          gsap.from('.hero-copy > *', {
-            y: 18, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity'
-          });
-          gsap.from('.portrait-stage', {
-            y: 22, opacity: 0, duration: 0.75, delay: 0.12, ease: 'power3.out', clearProps: 'transform,opacity'
-          });
-          gsap.utils.toArray('.band').forEach(section => {
-            gsap.from(section.querySelectorAll('.band-head, .stat-cell, .tool-card'), {
-              y: 16, opacity: 0, duration: 0.55, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity',
-              scrollTrigger: { trigger: section, start: 'top 84%', once: true }
+
+        mm.add(
+          {
+            isDesktop: '(min-width: 961px)',
+            allowMotion: '(prefers-reduced-motion: no-preference)'
+          },
+          (context) => {
+            const { isDesktop, allowMotion } = context.conditions;
+            if (!allowMotion) return;
+
+            // 1. Scroll-Scrubbed Progress Hairline
+            gsap.to('#scrollProgress', {
+              scaleX: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: document.documentElement,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 0.2
+              }
             });
-          });
-        });
-      });
+
+            // 2. Codrops Masked Split-Line Hero Entrance
+            const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+            heroTl
+              .from('.reveal-line', { yPercent: 108, duration: 0.85, stagger: 0.1, clearProps: 'transform' })
+              .from('.hero-lead, .hero-cta, .hero-quick-facts', { y: 18, autoAlpha: 0, duration: 0.65, stagger: 0.08, clearProps: 'transform,opacity,visibility' }, '-=0.45')
+              .from('.portrait-stage', { y: 24, autoAlpha: 0, rotation: 2.5, duration: 0.8, clearProps: 'transform,opacity,visibility' }, '-=0.6');
+
+            // 3. Codrops Scroll-Driven Dual-Wave Sine Motion (Desktop)
+            if (isDesktop) {
+              const leftWave = gsap.utils.toArray('.wave-col--left .wave-item');
+              const rightWave = gsap.utils.toArray('.wave-col--right .wave-item');
+              ScrollTrigger.create({
+                trigger: '#waveStage',
+                start: 'top 82%',
+                end: 'bottom 20%',
+                scrub: true,
+                onUpdate: (self) => {
+                  const p = self.progress;
+                  leftWave.forEach((el, i) => {
+                    const x = Math.sin(p * Math.PI * 1.5 + i * 0.65) * 26;
+                    gsap.set(el, { x });
+                  });
+                  rightWave.forEach((el, i) => {
+                    const x = -Math.sin(p * Math.PI * 1.5 + i * 0.65) * 26;
+                    gsap.set(el, { x });
+                  });
+                  const idx = Math.min(WAVE_DATA.length - 1, Math.floor(p * WAVE_DATA.length));
+                  if (idx !== activeWave) {
+                    activeWave = idx;
+                    renderWave(false);
+                  }
+                }
+              });
+
+              // 4. Magnetic Primary CTA (gsap.quickTo)
+              document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
+                const yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+                const onMove = (e) => {
+                  const r = btn.getBoundingClientRect();
+                  xTo((e.clientX - r.left - r.width / 2) * 0.22);
+                  yTo((e.clientY - r.top - r.height / 2) * 0.22);
+                };
+                const onLeave = () => { xTo(0); yTo(0); };
+                btn.addEventListener('mousemove', onMove);
+                btn.addEventListener('mouseleave', onLeave);
+              });
+            }
+
+            // 5. Scroll-Scrubbed Oil Wash & Nón Lá Watermark Parallax
+            gsap.to('.oil-top-wash', {
+              yPercent: 18,
+              ease: 'none',
+              scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+            });
+            gsap.to('.nonla-watermark', {
+              yPercent: -16,
+              rotation: 6,
+              ease: 'none',
+              scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom top', scrub: true }
+            });
+
+            // 6. Staggered Band Reveals
+            gsap.utils.toArray('.band').forEach(section => {
+              const targets = section.querySelectorAll('.band-head, .archive-card, .tool-card');
+              if (!targets.length) return;
+              gsap.from(targets, {
+                y: 18,
+                autoAlpha: 0,
+                duration: 0.55,
+                stagger: 0.05,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity,visibility',
+                scrollTrigger: { trigger: section, start: 'top 84%', once: true }
+              });
+            });
+          }
+        );
+      }
+
+      if (document.readyState === 'complete') {
+        initMotion();
+      } else {
+        window.addEventListener('load', initMotion, { once: true });
+        setTimeout(() => {
+          if (!window.gsap) initNativeScrollFallback();
+        }, 1800);
+      }
     })();
   </script>
 </body>
