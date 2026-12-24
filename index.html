@@ -1275,6 +1275,84 @@
       display: block;
     }
 
+
+    /* Operated Brands & Social Channels Hub */
+    .orv-socials-wrap {
+      width: min(calc(1302 * var(--u)), calc(100% - 48px));
+      margin: calc(36 * var(--u)) auto 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(18 * var(--u));
+    }
+    .orv-social-box {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: calc(12 * var(--u));
+      padding: calc(24 * var(--u)) calc(26 * var(--u));
+      background: rgba(255, 255, 255, 0.025);
+      display: flex;
+      flex-direction: column;
+      gap: calc(14 * var(--u));
+    }
+    .orv-social-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .orv-social-brand {
+      font-family: var(--orv-disp);
+      font-variation-settings: "wdth" 112, "wght" 620;
+      font-size: calc(20 * var(--u));
+      letter-spacing: -0.01em;
+      color: #f4f4f4;
+    }
+    .orv-social-role {
+      font-size: calc(12.5 * var(--u));
+      color: #8a8a88;
+    }
+    .orv-social-desc {
+      font-size: calc(13.5 * var(--u));
+      line-height: 1.5;
+      color: #b5b5b2;
+    }
+    .orv-channel-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(8 * var(--u));
+    }
+    .orv-ch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: calc(6 * var(--u)) calc(12 * var(--u));
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #141416;
+      color: #ededeb;
+      font-size: calc(12 * var(--u));
+      font-weight: 500;
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .orv-ch-pill:hover {
+      background: #f4f4f4;
+      color: #111111;
+      border-color: #f4f4f4;
+      transform: translateY(-1px);
+    }
+    .orv-ch-pill.is-tag {
+      background: transparent;
+      color: #9e9e9c;
+      border-style: dashed;
+      cursor: default;
+    }
+    .orv-ch-pill.is-tag:hover {
+      background: transparent;
+      color: #ededeb;
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: none;
+    }
+
     /* Bottom Direct Contact Strip inside Overview */
     .orv-contact-strip {
       width: min(calc(1302 * var(--u)), calc(100% - 48px));
@@ -1373,6 +1451,7 @@
       .orv-trust-heading { font-size: calc(36 * var(--u)); }
       .orv-glass-tile--2 { display: none; }
       .orv-trust-cards { flex-direction: column; }
+      .orv-socials-wrap { grid-template-columns: 1fr; width: 100%; }
       .orv-tcard, .orv-tcard--avatars, .orv-tcard--awards, .orv-tcard--portrait {
         width: 100%;
         height: auto;
@@ -1558,7 +1637,44 @@
             </div>
 
             <div class="orv-tcard orv-tcard--portrait">
-              <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/addecc7d-666f-4342-8290-ed7f7cbbffd6.webp" alt="Editorial portrait" />
+              <img src="assets/portrait.jpg" alt="Leo Wang (王一臣)" style="filter: grayscale(100%) contrast(1.08); object-position: center 18%;" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Operated Brands & Live Social Channels -->
+        <div class="orv-socials-wrap" aria-label="Operated Brands and Social Media Channels">
+          <div class="orv-social-box">
+            <div class="orv-social-head">
+              <span class="orv-social-brand">E-GETS 简单点 · VIETNAM</span>
+              <span class="orv-social-role">Digital Marketing Lead · 2025.11–Present</span>
+            </div>
+            <p class="orv-social-desc">Built Vietnam’s omnichannel social &amp; paid growth matrix from zero across Hanoi, Mong Cai, Bac Ninh &amp; Binh Duong (2.4× ROI · 500+ KOLs · 3,000/mo referrals).</p>
+            <div class="orv-channel-row">
+              <a class="orv-ch-pill" href="https://www.e-gets.com/" target="_blank" rel="noopener">Official Site ↗</a>
+              <a class="orv-ch-pill" href="https://apps.apple.com/vn/app/e-gets-food-drink-delivery/id1409034551" target="_blank" rel="noopener">App Store VN ↗</a>
+              <a class="orv-ch-pill" href="https://play.google.com/store/apps/details?id=com.egets.takeaways" target="_blank" rel="noopener">Google Play ↗</a>
+              <span class="orv-ch-pill is-tag">Xiaohongshu · 简单点</span>
+              <span class="orv-ch-pill is-tag">Facebook VN</span>
+              <span class="orv-ch-pill is-tag">Threads</span>
+              <span class="orv-ch-pill is-tag">TikTok</span>
+              <span class="orv-ch-pill is-tag">Zalo / WeChat</span>
+            </div>
+          </div>
+
+          <div class="orv-social-box">
+            <div class="orv-social-head">
+              <span class="orv-social-brand">FIDOVN · 3D VR OMO</span>
+              <span class="orv-social-role">Branding Manager · 2024.03–2025.01</span>
+            </div>
+            <p class="orv-social-desc">Owned Vietnam PropTech GTM, Google Ads &amp; Meta + GA4 optimization (−18% bounce / +25% dwell), and 50+ short videos (92k peak, 1M+ quarterly reach).</p>
+            <div class="orv-channel-row">
+              <a class="orv-ch-pill" href="https://www.fidovn.com/en" target="_blank" rel="noopener">Fidovn Platform ↗</a>
+              <a class="orv-ch-pill" href="https://blog.fidovn.com/" target="_blank" rel="noopener">Content Hub ↗</a>
+              <a class="orv-ch-pill" href="https://linkedin.com/in/yichen-wang-2b59a9306" target="_blank" rel="noopener">Leo LinkedIn ↗</a>
+              <span class="orv-ch-pill is-tag">50+ Short Videos</span>
+              <span class="orv-ch-pill is-tag">Google Ads &amp; Meta</span>
+              <span class="orv-ch-pill is-tag">YING SEA ($150k+ GMV)</span>
             </div>
           </div>
         </div>
